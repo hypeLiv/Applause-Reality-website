@@ -13,6 +13,8 @@ export type Project = {
   featured?: boolean;
   /** Not yet registered or bank-approved: swaps those claims for pre-launch wording. */
   preLaunch?: boolean;
+  /** UP-RERA registration number, once granted. */
+  rera?: string;
   logo: { src: string; alt: string; w: number; h: number };
   photo: string;
   photoAlt: string;
@@ -61,15 +63,16 @@ function galleryFrom(dir: string, rows: [GalleryGroup, string, number, number, s
 export const projects: Project[] = [
   {
     key: "godrej-global-business-city",
-    name: "Godrej Global Business City",
+    name: "Godrej Golf Reserve",
     location: "DMIC Corridor, Greater Noida",
     developer: "Godrej Properties",
-    seoTitle: "Godrej Global Business City, Greater Noida",
+    seoTitle: "Godrej Golf Reserve, Greater Noida",
     featured: true,
     preLaunch: true,
+    rera: "UPRERAPRJ80585/12/2026",
     logo: { src: "/images/godrej.png", alt: "Godrej Properties logo", w: 1881, h: 836 },
     photo: "/images/godrej-global-business-city/towers-dusk.jpg",
-    photoAlt: "Artistic impression of Godrej Global Business City's towers and clubhouse at dusk, Greater Noida",
+    photoAlt: "Artistic impression of Godrej Golf Reserve's towers and clubhouse at dusk, Greater Noida",
     facts: [
       { value: "1, 2 & 3 BHK", label: "Premium residences" },
       { value: "~985–2,500", label: "Sq. ft. homes" },
@@ -77,14 +80,14 @@ export const projects: Project[] = [
       { value: "~1 km", label: "To Eastern Peripheral Expy" },
     ],
     metaDescription:
-      "Godrej Global Business City, Greater Noida: pre-launch 1, 2 and 3 BHK homes of ~985–2,500 sq ft in a 23-acre enclave on the DMIC corridor. EOI open.",
+      "Godrej Golf Reserve, Greater Noida: UP-RERA registered (UPRERAPRJ80585/12/2026) 1, 2 & 3 BHK golf-inspired homes on the DMIC corridor.",
     summary:
-      "A pre-launch enclave of 1, 2 and 3 BHK homes by Godrej Properties, on about 23 acres inside a roughly 750-acre, government-backed township on the DMIC corridor. Expressions of interest are open.",
+      "Golf-inspired 1, 2 and 3 BHK homes by Godrej Properties on about 23 acres in a government-backed DMIC township, registered with UP-RERA.",
     overview: [
-      "Godrej Global Business City is a pre-launch project by Godrej Properties in Greater Noida: a residential enclave of about 23 acres inside a roughly 750-acre, government-backed integrated township on the Delhi–Mumbai Industrial Corridor (DMIC). Homes come in 1, 2 and 3 BHK layouts from about 985 to 2,500 sq ft.",
+      "Godrej Golf Reserve is a golf-inspired project by Godrej Properties in Greater Noida: a residential enclave of about 23 acres inside a roughly 750-acre, government-backed integrated township on the Delhi–Mumbai Industrial Corridor (DMIC). Homes come in 1, 2 and 3 BHK layouts from about 985 to 2,500 sq ft.",
       "The township is being planned with cycle tracks, wide roads, underground utilities, optical fibre and command-and-control systems built in from the start.",
       "It sits about 1 km from the Eastern Peripheral Expressway and about 4 km from the Boraki multi-modal hub for rail, metro and bus. Yamuna Expressway and Pari Chowk are each about 10 km away, and Noida International Airport at Jewar about 40 km.",
-      "UP-RERA registration is awaited and expressions of interest are open. Areas, specifications and availability are indicative and may change at the developer's discretion, so ask an advisor for the latest details before you decide.",
+      "The project is registered with UP-RERA under UPRERAPRJ80585/12/2026 (registered 10 December 2026), with a declared completion date of 11 October 2031; you can verify it on up-rera.in. Areas, specifications and availability are indicative and may change at the developer's discretion, so ask an advisor for the latest details before you decide.",
     ],
     unitPlans: [
       { plan: "1 BHK", area: "~985 sq ft" },
@@ -92,7 +95,7 @@ export const projects: Project[] = [
       { plan: "3 BHK", area: "~2,100–2,500 sq ft" },
     ],
     planNote:
-      "All areas are approximate and all images are artistic impressions. UP-RERA registration is awaited, and details may change at the developer's discretion.",
+      "All areas are approximate and all images are artistic impressions. UP-RERA registration: UPRERAPRJ80585/12/2026. Details may change at the developer's discretion.",
     amenities: [
       "Dedicated cycle tracks",
       "Wide internal roads",
@@ -102,7 +105,7 @@ export const projects: Project[] = [
     ],
     gallery: galleryFrom("godrej-global-business-city", [
       ["Exteriors", "towers-dusk", 1400, 700, "The towers at dusk", "Artistic impression of the towers and lit clubhouse at sunset"],
-      ["Exteriors", "entrance", 1400, 781, "The entrance", "Artistic impression of the Godrej Global Business City entrance plaza at dusk"],
+      ["Exteriors", "entrance", 1400, 781, "The entrance", "Artistic impression of the Godrej Golf Reserve entrance plaza at dusk"],
       ["Exteriors", "towers-pool", 1100, 823, "Towers and pool", "Artistic impression of the towers rising behind a landscaped pool deck"],
       ["Exteriors", "podium-pool", 1200, 630, "Poolside podium", "Artistic impression of palms and a planted podium beside the pool at dusk"],
       ["Clubhouse", "atrium", 1100, 788, "Arrival atrium", "Artistic impression of a tall glass atrium with a reception desk and indoor trees"],

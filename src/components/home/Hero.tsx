@@ -165,7 +165,7 @@ function FeaturedCard({ featured }: { featured: Project }) {
           />
           <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950/80 to-transparent" />
           <span className="absolute bottom-3 left-4 font-text text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80">
-            {featured.preLaunch ? "Pre-launch · EOI open" : "Bank approved · Corporate & HR schemes"}
+            {featured.rera ? `UP-RERA · ${featured.rera}` : featured.preLaunch ? "Pre-launch · EOI open" : "Bank approved · Corporate & HR schemes"}
           </span>
           <span className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 font-text text-[11px] font-semibold uppercase tracking-[0.16em] text-royal ring-1 ring-ink-900/5">
             <span className="relative flex h-2 w-2">

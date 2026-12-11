@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: Params) {
         title={`See *${p.name}* in person.`}
         text={`We arrange the site visit, walk you through the ${p.preLaunch ? "" : "bank-approved "}paperwork and stay with you through possession and beyond.`}
         actionLabel="Book a site visit"
-        footnote={p.preLaunch ? "Pre-launch · EOI open" : "Bank approved · Corporate & HR schemes"}
+        footnote={p.rera ? `UP-RERA registered · ${p.rera}` : p.preLaunch ? "Pre-launch · EOI open" : "Bank approved · Corporate & HR schemes"}
       />
     </>
   );
@@ -141,7 +141,7 @@ function Overview({ project: p, banks }: { project: Project; banks: { sbi: Img; 
             </div>
 
             <ul className="mt-8 flex flex-wrap gap-2">
-              {(p.preLaunch ? preLaunchNotes : promises).map((t) => (
+              {(p.preLaunch ? (p.rera ? [`UP-RERA ${p.rera}`, "Godrej Properties", "Golf-inspired living"] : preLaunchNotes) : promises).map((t) => (
                 <li
                   key={t}
                   className="inline-flex items-center gap-2 rounded-full border border-ink-900/10 px-4 py-2 font-text text-sm font-medium text-ink-900"
