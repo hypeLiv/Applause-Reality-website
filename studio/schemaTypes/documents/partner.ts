@@ -2,7 +2,11 @@ import { CaseIcon } from "@sanity/icons/Case";
 import { defineField, defineType } from "sanity";
 import { imageField } from "../shared/image-field";
 
-/** A bank or developer the firm works with, shown as a logo. */
+/**
+ * A bank or developer the firm works with, shown as a logo. The set of partners
+ * is fixed in the website code, so only the logos are editable; name, key and
+ * kind are hidden (the name only labels the document in the list).
+ */
 export const partner = defineType({
   name: "partner",
   title: "Partner",
@@ -13,7 +17,8 @@ export const partner = defineType({
       name: "name",
       title: "Name",
       type: "string",
-      validation: (rule) => rule.required(),
+      readOnly: true,
+      hidden: true,
     }),
     defineField({
       name: "slug",
@@ -21,7 +26,8 @@ export const partner = defineType({
       description: "Short identifier the site uses, e.g. sbi, pnb, godrej.",
       type: "slug",
       options: { source: "name" },
-      validation: (rule) => rule.required(),
+      readOnly: true,
+      hidden: true,
     }),
     defineField({
       name: "kind",
@@ -34,7 +40,8 @@ export const partner = defineType({
         ],
         layout: "radio",
       },
-      validation: (rule) => rule.required(),
+      readOnly: true,
+      hidden: true,
     }),
     imageField({ name: "logo", title: "Logo", description: "Compact mark used at small sizes.", required: true }),
     imageField({

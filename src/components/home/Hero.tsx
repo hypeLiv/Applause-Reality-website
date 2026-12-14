@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import BrandTagline from "@/components/BrandTagline";
 import { Cta } from "@/components/sections";
-import { launchedLabel, type Project } from "@/content/projects";
+import { launchedLabel, reraRegisteredLabel, type Project } from "@/content/projects";
 import { site } from "@/lib/site";
 import type { Img } from "@/sanity/media";
 import { riseDelay, Words } from "./motion";
@@ -152,6 +152,7 @@ export default function Hero({
 function FeaturedCard({ featured }: { featured: Project }) {
   const href = `/projects/${featured.key}`;
   const launched = launchedLabel(featured);
+  const registered = reraRegisteredLabel(featured);
   return (
     <Bezel tone="day" radius="1.75rem">
       <article className="group bg-white text-ink-900">
@@ -185,10 +186,20 @@ function FeaturedCard({ featured }: { featured: Project }) {
                 <Icon name="pin" className="h-4 w-4 text-royal" />
                 {featured.location}
               </p>
-              {launched && (
-                <p className="mt-1.5 flex items-center gap-1.5 font-text text-xs font-medium text-slate-ink">
-                  <Icon name="clock" className="h-3.5 w-3.5 text-royal" />
-                  {launched}
+              {(launched || registered) && (
+                <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-text text-xs font-medium text-slate-ink">
+                  {launched && (
+                    <span className="flex items-center gap-1.5">
+                      <Icon name="clock" className="h-3.5 w-3.5 text-royal" />
+                      {launched}
+                    </span>
+                  )}
+                  {registered && (
+                    <span className="flex items-center gap-1.5">
+                      <Icon name="check" className="h-3.5 w-3.5 text-royal" />
+                      {registered}
+                    </span>
+                  )}
                 </p>
               )}
             </div>

@@ -11,7 +11,7 @@ import { ExpandLanding, ExpandLink } from "@/components/page/ExpandTransition";
 import PageHero from "@/components/page/PageHero";
 import ProjectGallery from "@/components/page/ProjectGallery";
 import { Cta } from "@/components/sections";
-import { launchedLabel, projects, type Project } from "@/content/projects";
+import { launchedLabel, projects, reraRegisteredLabel, type Project } from "@/content/projects";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { pageMeta } from "@/lib/seo";
 import { downloadHref } from "@/lib/download";
@@ -145,6 +145,7 @@ function Overview({ project: p, banks }: { project: Project; banks: { sbi: Img; 
                 launchedLabel(p),
                 ...(p.preLaunch ? (p.rera ? [`UP-RERA ${p.rera}`, "Godrej Properties", "Golf-inspired living"] : preLaunchNotes) : promises),
                 !p.preLaunch && p.rera ? `UP-RERA ${p.rera}` : null,
+                reraRegisteredLabel(p),
               ]
                 .flatMap((t) => (t ? [t] : []))
                 .map((t) => (

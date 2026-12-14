@@ -21,7 +21,7 @@ export const award = defineType({
       description: "Who gave it and for what, e.g. \"Godrej Properties · Outstanding performance, FY 23–24\".",
       type: "string",
     }),
-    imageField({ name: "image", title: "Photo or scan", required: true }),
+    imageField({ name: "image", title: "Photo or scan", required: true, alt: false }),
     defineField({
       name: "rank",
       title: "Display order",

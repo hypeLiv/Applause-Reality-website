@@ -6,8 +6,10 @@ import { imageField } from "../shared/image-field";
 const GALLERY_GROUPS = ["Exteriors", "Landscape", "Clubhouse", "Pool & podium", "Residences"];
 
 /**
- * A current launch. Only its media lives here for now; the project's text is
- * in the website code, matched to this document by its URL key.
+ * A current launch. Only its media, launch date and RERA details live here; the
+ * project's name and text are in the website code, matched to this document by
+ * its URL key. Name and URL key are hidden because editing them changes nothing
+ * on the site (the name only labels the document in the list).
  */
 export const project = defineType({
   name: "project",
@@ -19,7 +21,8 @@ export const project = defineType({
       name: "name",
       title: "Name",
       type: "string",
-      validation: (rule) => rule.required(),
+      readOnly: true,
+      hidden: true,
     }),
     defineField({
       name: "slug",
@@ -27,7 +30,8 @@ export const project = defineType({
       description: "The last part of the project's page address, e.g. hero-homes for /projects/hero-homes.",
       type: "slug",
       options: { source: "name" },
-      validation: (rule) => rule.required(),
+      readOnly: true,
+      hidden: true,
     }),
     defineField({
       name: "launchDate",
@@ -56,9 +60,17 @@ export const project = defineType({
             : true,
         ),
     }),
+    defineField({
+      name: "reraDate",
+      title: "RERA registration date",
+      description: "When UP-RERA registered the project. Shown as e.g. \"RERA registered 10 Dec 2026\".",
+      type: "date",
+      options: { dateFormat: "DD MMM YYYY" },
+      hidden: ({ parent }) => !parent?.reraApproved,
+    }),
     imageField({ name: "photo", title: "Main photo", description: "Hero image on the project page and cards.", required: true }),
     imageField({ name: "logo", title: "Logo", description: "Transparent PNG or SVG works best.", required: true }),
-    imageField({ name: "highlights", title: "Highlights sheet", description: "The one-page amenities/highlights graphic." }),
+    imageField({ name: "highlights", title: "Highlights sheet", description: "The one-page amenities/highlights graphic.", alt: false }),
     defineField({
       name: "gallery",
       title: "Gallery",
@@ -69,7 +81,6 @@ export const project = defineType({
       of: [
         defineArrayMember({
           type: "image",
-          options: { hotspot: true },
           fields: [
             defineField({
               name: "caption",

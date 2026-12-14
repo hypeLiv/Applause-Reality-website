@@ -41,6 +41,7 @@ export const MEDIA_QUERY = defineQuery(/* groq */ `{
     launchDate,
     reraApproved,
     reraNumber,
+    reraDate,
     photo${image},
     logo${image},
     highlights${image},

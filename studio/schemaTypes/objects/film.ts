@@ -10,7 +10,7 @@ export const film = defineType({
   icon: PlayIcon,
   fields: [
     videoField({ name: "video", title: "Video", required: true }),
-    imageField({ name: "poster", title: "Poster frame", description: "Shown before the film plays.", required: true }),
+    imageField({ name: "poster", title: "Poster frame", description: "Shown before the film plays.", required: true, alt: false }),
     defineField({
       name: "title",
       title: "Title",
