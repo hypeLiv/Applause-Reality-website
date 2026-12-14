@@ -29,6 +29,33 @@ export const project = defineType({
       options: { source: "name" },
       validation: (rule) => rule.required(),
     }),
+    defineField({
+      name: "launchDate",
+      title: "Launch date",
+      description: "When the project was released. Shown as e.g. \"Launched Oct 2026\" on the home page card and the project page.",
+      type: "date",
+      options: { dateFormat: "DD MMM YYYY" },
+    }),
+    defineField({
+      name: "reraApproved",
+      title: "RERA approved",
+      description: "Turn on once the project has its UP-RERA registration.",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
+      name: "reraNumber",
+      title: "RERA registration number",
+      description: "e.g. UPRERAPRJ123456. Shown on the project page and the home page card.",
+      type: "string",
+      hidden: ({ parent }) => !parent?.reraApproved,
+      validation: (rule) =>
+        rule.custom((value, ctx) =>
+          (ctx.parent as { reraApproved?: boolean } | undefined)?.reraApproved && !value?.trim()
+            ? "Add the registration number, or turn off RERA approved"
+            : true,
+        ),
+    }),
     imageField({ name: "photo", title: "Main photo", description: "Hero image on the project page and cards.", required: true }),
     imageField({ name: "logo", title: "Logo", description: "Transparent PNG or SVG works best.", required: true }),
     imageField({ name: "highlights", title: "Highlights sheet", description: "The one-page amenities/highlights graphic." }),

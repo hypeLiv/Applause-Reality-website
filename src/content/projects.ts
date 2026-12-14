@@ -10,6 +10,12 @@ export type Project = {
   key: string;
   name: string;
   location: string;
+  /** Area used to group the project on /projects when `location` doesn't name it, e.g. "Greater Noida". */
+  region?: string;
+  /** Other URL keys of this project's Sanity document, e.g. after a rename. */
+  sanityKeys?: string[];
+  /** Release date, "YYYY-MM-DD" (Sanity's Launch date). */
+  launchDate?: string;
   featured?: boolean;
   /** Not yet registered or bank-approved: swaps those claims for pre-launch wording. */
   preLaunch?: boolean;
@@ -64,7 +70,9 @@ export const projects: Project[] = [
   {
     key: "godrej-global-business-city",
     name: "Godrej Golf Reserve",
-    location: "DMIC Corridor, Greater Noida",
+    location: "GBC in DMIC Corridor",
+    region: "Greater Noida",
+    sanityKeys: ["godrej-golf-reserve"],
     developer: "Godrej Properties",
     seoTitle: "Godrej Golf Reserve, Greater Noida",
     featured: true,
@@ -207,6 +215,8 @@ export const projects: Project[] = [
     key: "gulshan",
     name: "Gulshan Empire",
     location: "Wave City, Ghaziabad",
+    // From the developer's brochure.
+    rera: "UPRERAPRJ166511/05/2026",
     logo: { src: "/images/gulshan-empire-logo.jpg", alt: "Gulshan Empire logo", w: 357, h: 112 },
     photo: "/images/gulshan-towers.png",
     photoAlt: "Aerial view of the Gulshan Empire towers at Wave City",
@@ -233,6 +243,8 @@ export const projects: Project[] = [
     key: "godrej-arden",
     name: "Godrej Arden",
     location: "Sector Sigma III, Greater Noida",
+    // From the developer's brochure (registered 13 Aug 2025).
+    rera: "UPRERAPRJ110163/08/2025",
     logo: { src: "/images/godrej-arden-logo.png", alt: "Godrej Arden logo", w: 563, h: 113 },
     photo: "/images/godrej-arden-living.png",
     photoAlt: "Godrej Arden sample-flat living room",
@@ -283,3 +295,12 @@ export const projects: Project[] = [
   },
 ];
 
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "Launched Oct 2026" from "2026-10-14"; null when there's no usable date. */
+export function launchedLabel(p: Pick<Project, "launchDate">): string | null {
+  const m = p.launchDate?.match(/^(\d{4})-(\d{2})/);
+  const month = m ? MONTHS[Number(m[2]) - 1] : undefined;
+  return m && month ? `Launched ${month} ${m[1]}` : null;
+}

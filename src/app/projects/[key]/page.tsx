@@ -11,7 +11,7 @@ import { ExpandLanding, ExpandLink } from "@/components/page/ExpandTransition";
 import PageHero from "@/components/page/PageHero";
 import ProjectGallery from "@/components/page/ProjectGallery";
 import { Cta } from "@/components/sections";
-import { projects, type Project } from "@/content/projects";
+import { launchedLabel, projects, type Project } from "@/content/projects";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { pageMeta } from "@/lib/seo";
 import { downloadHref } from "@/lib/download";
@@ -141,7 +141,13 @@ function Overview({ project: p, banks }: { project: Project; banks: { sbi: Img; 
             </div>
 
             <ul className="mt-8 flex flex-wrap gap-2">
-              {(p.preLaunch ? (p.rera ? [`UP-RERA ${p.rera}`, "Godrej Properties", "Golf-inspired living"] : preLaunchNotes) : promises).map((t) => (
+              {[
+                launchedLabel(p),
+                ...(p.preLaunch ? (p.rera ? [`UP-RERA ${p.rera}`, "Godrej Properties", "Golf-inspired living"] : preLaunchNotes) : promises),
+                !p.preLaunch && p.rera ? `UP-RERA ${p.rera}` : null,
+              ]
+                .flatMap((t) => (t ? [t] : []))
+                .map((t) => (
                 <li
                   key={t}
                   className="inline-flex items-center gap-2 rounded-full border border-ink-900/10 px-4 py-2 font-text text-sm font-medium text-ink-900"

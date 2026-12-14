@@ -38,6 +38,9 @@ export const MEDIA_QUERY = defineQuery(/* groq */ `{
   },
   "projects": *[_type == "project" && defined(slug.current)]{
     "key": slug.current,
+    launchDate,
+    reraApproved,
+    reraNumber,
     photo${image},
     logo${image},
     highlights${image},

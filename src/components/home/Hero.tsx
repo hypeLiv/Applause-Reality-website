@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import BrandTagline from "@/components/BrandTagline";
 import { Cta } from "@/components/sections";
-import type { Project } from "@/content/projects";
+import { launchedLabel, type Project } from "@/content/projects";
 import { site } from "@/lib/site";
 import type { Img } from "@/sanity/media";
 import { riseDelay, Words } from "./motion";
@@ -151,6 +151,7 @@ export default function Hero({
 
 function FeaturedCard({ featured }: { featured: Project }) {
   const href = `/projects/${featured.key}`;
+  const launched = launchedLabel(featured);
   return (
     <Bezel tone="day" radius="1.75rem">
       <article className="group bg-white text-ink-900">
@@ -184,6 +185,12 @@ function FeaturedCard({ featured }: { featured: Project }) {
                 <Icon name="pin" className="h-4 w-4 text-royal" />
                 {featured.location}
               </p>
+              {launched && (
+                <p className="mt-1.5 flex items-center gap-1.5 font-text text-xs font-medium text-slate-ink">
+                  <Icon name="clock" className="h-3.5 w-3.5 text-royal" />
+                  {launched}
+                </p>
+              )}
             </div>
             <span className="grid h-11 shrink-0 place-items-center rounded-xl bg-white px-3 ring-1 ring-ink-900/10">
               <Image src={featured.logo.src} alt={featured.logo.alt} width={featured.logo.w} height={featured.logo.h} className="h-7 w-auto" />
