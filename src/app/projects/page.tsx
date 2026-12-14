@@ -42,7 +42,7 @@ const corridors: {
     advantages: ["Near Jewar International Airport", "Formula 1 track zone", "Education & tech hub"],
     price: "₹1.5 Cr – ₹5 Cr",
     potential: "Surging long-term yields",
-    match: (p) => p.location.includes("Greater Noida"),
+    match: (p) => area(p).includes("Greater Noida"),
   },
   {
     id: "wave-city",
@@ -52,7 +52,7 @@ const corridors: {
     advantages: ["Smart-city infrastructure", "Wide internal road network", "Lush green landscapes"],
     price: "₹2 Cr – ₹5 Cr",
     potential: "Strategic investment value",
-    match: (p) => p.location.includes("Wave City"),
+    match: (p) => area(p).includes("Wave City"),
   },
   {
     id: "noida",
@@ -62,9 +62,12 @@ const corridors: {
     advantages: ["Operational metro network", "Close to Film City & IT parks", "High rental demand"],
     price: "₹2.5 Cr – ₹32 Cr",
     potential: "High capital appreciation",
-    match: (p) => p.location.includes("Noida") && !p.location.includes("Greater Noida"),
+    match: (p) => area(p).includes("Noida") && !area(p).includes("Greater Noida"),
   },
 ];
+
+/** Location plus region, for grouping projects whose location doesn't name the city. */
+const area = (p: Project) => `${p.location} ${p.region ?? ""}`;
 
 const launchCount = (n: number) => (n === 0 ? "On request" : `${n} launch${n === 1 ? "" : "es"}`);
 
