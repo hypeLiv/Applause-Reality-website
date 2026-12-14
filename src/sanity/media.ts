@@ -164,7 +164,7 @@ export type SiteMedia = Awaited<ReturnType<typeof getSiteMedia>>;
 export const getProjects = cache(async (): Promise<Project[]> => {
   const m = await fetchMedia();
   return projects.map((p) => {
-    const doc = m?.projects.find((d) => d.key === p.key || (d.key != null && p.sanityKeys?.includes(d.key)));
+    const doc = m?.projects.find((d) => d.key === p.key);
     if (!doc) return p;
     const photo = pick(doc.photo, local(p.photo, p.photoAlt));
     const logo = pick(doc.logo, local(p.logo.src, p.logo.alt, p.logo.w, p.logo.h));
@@ -178,10 +178,12 @@ export const getProjects = cache(async (): Promise<Project[]> => {
       : p.film;
     // RERA approved with a number overrides the bundled one; switched off clears it; left unset keeps it.
     const rera = doc.reraApproved === true ? doc.reraNumber?.trim() || p.rera : doc.reraApproved === false ? undefined : p.rera;
+    const reraDate = doc.reraApproved === true ? doc.reraDate || p.reraDate : doc.reraApproved === false ? undefined : p.reraDate;
     return {
       ...p,
       launchDate: doc.launchDate ?? p.launchDate,
       rera,
+      reraDate,
       photo: photo.src,
       photoAlt: photo.alt,
       logo: { src: logo.src, alt: logo.alt, w: logo.width, h: logo.height },

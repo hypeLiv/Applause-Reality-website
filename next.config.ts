@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       { source: "/locations", destination: "/projects", permanent: true },
       // Blog posts moved from Wix's generic /post/ prefix to /blog/.
       { source: "/post/:slug", destination: "/blog/:slug", permanent: true },
+      // Godrej GBC was renamed Godrej Golf Reserve.
+      { source: "/projects/godrej-global-business-city", destination: "/projects/godrej-golf-reserve", permanent: true },
     ];
   },
 };

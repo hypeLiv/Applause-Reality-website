@@ -12,8 +12,6 @@ export type Project = {
   location: string;
   /** Area used to group the project on /projects when `location` doesn't name it, e.g. "Greater Noida". */
   region?: string;
-  /** Other URL keys of this project's Sanity document, e.g. after a rename. */
-  sanityKeys?: string[];
   /** Release date, "YYYY-MM-DD" (Sanity's Launch date). */
   launchDate?: string;
   featured?: boolean;
@@ -21,6 +19,8 @@ export type Project = {
   preLaunch?: boolean;
   /** UP-RERA registration number, once granted. */
   rera?: string;
+  /** UP-RERA registration date, "YYYY-MM-DD". */
+  reraDate?: string;
   logo: { src: string; alt: string; w: number; h: number };
   photo: string;
   photoAlt: string;
@@ -68,16 +68,16 @@ function galleryFrom(dir: string, rows: [GalleryGroup, string, number, number, s
 
 export const projects: Project[] = [
   {
-    key: "godrej-global-business-city",
+    key: "godrej-golf-reserve",
     name: "Godrej Golf Reserve",
     location: "GBC in DMIC Corridor",
     region: "Greater Noida",
-    sanityKeys: ["godrej-golf-reserve"],
     developer: "Godrej Properties",
     seoTitle: "Godrej Golf Reserve, Greater Noida",
     featured: true,
     preLaunch: true,
     rera: "UPRERAPRJ80585/12/2026",
+    reraDate: "2026-12-10",
     logo: { src: "/images/godrej.png", alt: "Godrej Properties logo", w: 1881, h: 836 },
     photo: "/images/godrej-global-business-city/towers-dusk.jpg",
     photoAlt: "Artistic impression of Godrej Golf Reserve's towers and clubhouse at dusk, Greater Noida",
@@ -303,4 +303,11 @@ export function launchedLabel(p: Pick<Project, "launchDate">): string | null {
   const m = p.launchDate?.match(/^(\d{4})-(\d{2})/);
   const month = m ? MONTHS[Number(m[2]) - 1] : undefined;
   return m && month ? `Launched ${month} ${m[1]}` : null;
+}
+
+/** "RERA registered 10 Dec 2026" from "2026-12-10"; null when there's no usable date. */
+export function reraRegisteredLabel(p: Pick<Project, "reraDate">): string | null {
+  const m = p.reraDate?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const month = m ? MONTHS[Number(m[2]) - 1] : undefined;
+  return m && month ? `RERA registered ${Number(m[3])} ${month} ${m[1]}` : null;
 }

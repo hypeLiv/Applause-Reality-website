@@ -16,7 +16,7 @@ export const tourVideo = defineType({
       required: true,
     }),
     videoField({ name: "mobileVideo", title: "Video (phones)", description: "A smaller cut for mobile data." }),
-    imageField({ name: "poster", title: "Poster frame", description: "Shown while the video loads.", required: true }),
+    imageField({ name: "poster", title: "Poster frame", description: "Shown while the video loads.", required: true, alt: false }),
   ],
   preview: {
     select: { media: "poster" },
